@@ -1,0 +1,19 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\title{A Square-Gap Obstruction to D-Finiteness}
+\author{Herz1\\\small AI-assisted research note}
+\date{30 November 2026}
+\newtheorem{theorem}{Theorem}
+\begin{document}\maketitle
+\begin{abstract}We prove that $S(x)=\\sum_{n\\geq0}x^{n^2}/(n^2)!$ is not D-finite. Its coefficient support is the set of squares, whose gaps grow without bound. A fixed-order polynomial recurrence cannot have arbitrarily long zero blocks immediately preceding nonzero terms. This excludes polynomial-coefficient linear differential equations, but not every possible meaning of closed form or special values.\end{abstract}
+\section{Main theorem}
+Write $a_k=1/k!$ when $k$ is a square and $a_k=0$ otherwise. Suppose a P-recursive relation exists:
+\[\\sum_{j=0}^{r}p_j(k)a_{k+j}=0,\]
+for all sufficiently large $k$, where $p_r$ is a nonzero polynomial. Choose $K$ beyond all integer roots of $p_r$. Choose $q$ so large that $q^2-r\\geq K$ and $2q-2>r$, and put $k=q^2-r$. Then $k,\\ldots,k+r-1$ lie strictly between $(q-1)^2$ and $q^2$, so their coefficients vanish, whereas $a_{k+r}=1/(q^2)!\\ne0$. The recurrence reduces to $p_r(k)a_{k+r}=0$, a contradiction. If $r=0$, arbitrarily large square indices give the contradiction directly. Thus the sequence is not P-recursive, and the D-finite/P-recursive equivalence implies $S$ is not D-finite.\
+\section{Scope and consequences}
+There is no polynomial-coefficient linear ODE annihilating $S$, and $S$ is not algebraic over $\\mathbb C(x)$. Standard generalized hypergeometric and Meijer-G functions are D-finite, so such D-finite representations are excluded. This does not rule out all Fox-H representations or determine $S(\\alpha)$ at any particular nonzero algebraic number.\
+\section{References}
+[1] Mathematics Stack Exchange, question 5153915, \\url{https://math.stackexchange.com/questions/5153915/non-existence-of-closed-forms-for-sum-n-0-infty-fracxn2n2}.\\
+[2] R. P. Stanley, ``Differentiably Finite Power Series,'' European Journal of Combinatorics 1 (1980), 175--188, doi:10.1016/S0195-6698(80)80051-5.\\
+\textbf{Disclosure:} AI-assisted note; not externally peer reviewed.\end{document}
