@@ -8,6 +8,10 @@ This research note studies the construction in [MathOverflow question 518117](ht
 
 The parity-homomorphism observation for even moduli and the odd-modulus wraparound distinction were already made in **Shahrooz Janbaz's comment** on the source question. This note credits that observation and supplies the subsequent distance proof and exact computations. The underlying algebra and coding-theoretic bounds are standard. This is a narrowly scoped research note; it does not claim a major longstanding conjecture, an exhaustive novelty search, or external peer review.
 
+## Additional research notes
+
+The repository now also contains a separately categorized note on special functions: [Research index](research/README.md) · [Square-gap obstruction to D-finiteness](research/02-dfinite-square-gaps/README.md). It proves that the square-supported factorial series in a recent public question is not D-finite, while explicitly leaving broader closed-form and special-value questions open.
+
 ## Construction and conventions
 
 For an integer modulus $m\ge2$, start with canonical residues $0\le x_1,x_2<m$ and set
