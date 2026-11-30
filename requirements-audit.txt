@@ -1,0 +1,2 @@
+# Optional full-census independent audit; core verification uses only stdlib.
+numpy==2.3.5

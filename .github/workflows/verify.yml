@@ -1,0 +1,27 @@
+name: Verify exact results
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Show standard toolchain
+        run: |
+          python3 --version
+          g++ --version
+      - name: Reproduce census, verify both certificates, and check SHA-256
+        run: make reproduce
+      - name: Require byte-for-byte reproducible committed data
+        run: git diff --exit-code -- data

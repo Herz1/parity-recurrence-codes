@@ -1,0 +1,463 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+  urlcolor=blue!45!black,pdftitle={Exact parity obstruction and odd-modulus lifts for a quadratic recurrence code},
+  pdfauthor={Herz1}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\res}[2]{[#1]_{#2}}
+\newcommand{\repo}{\url{https://github.com/Herz1/parity-recurrence-codes}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt}
+
+\title{Exact parity obstruction and odd-modulus lifts\\
+for a quadratic recurrence code}
+\author{Herz1\thanks{Repository maintainer. Prepared with AI assistance for
+research, derivation, implementation, and writing; see the disclosure at the end.
+This research note has not undergone external peer review.}}
+\date{30 November 2026\quad\textnormal{\small Version 1.0}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study systematic binary $[9,4]$ codes obtained by taking the parities of
+twenty consecutive terms of $x_{t+1}=x_{t-1}-x_t^2\pmod m$.
+This construction was the subject of MathOverflow question 518117.
+For both row-major and column-major filling of the $4\times5$ parity block,
+we prove that every even modulus gives minimum distance exactly one when both
+seeds are even, and exactly two otherwise. The proof completes the parity
+homomorphism observation already made in a comment on that question:
+the parity sequence has period dividing three, forcing repeated parity rows.
+For row-major filling we construct distance-four codes for every
+$m=242r+11$, $r\ge0$, by an exact orbit-scaling identity. We also give a
+complete finite certificate for the exceptional modulus $17$ and reproduce
+the question's 200-modulus experiment. The order used to fill the matrix is
+essential: an explicit rearrangement gives a distance-four code even at
+$m=2$. Thus the conclusions answer the structural question under stated
+conventions, without claiming a classification of all odd moduli.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Binary linear codes; quadratic recurrence;
+parity; modular dynamics; reproducible computation.
+
+\section{Question, conventions, and contributions}
+
+Yousif's public question~\cite{yousif} concerns the discrepancy between even
+and odd moduli in a recurrence-based code construction. Janbaz's comment on
+the same question identifies the parity-preserving homomorphism for even
+moduli and notes that a codeword-weight argument is still needed. We credit
+that observation and supply the exact distance argument, explicit optimal
+odd examples, and reproducible finite computations.
+
+For an integer $m\ge2$, write $\res{a}{m}$ for the unique residue in
+$\{0,\ldots,m-1\}$. Given seeds $x_1,x_2$ in this set, define
+\begin{equation}\label{eq:recurrence}
+ x_{t+1}=\res{x_{t-1}-x_t^2}{m}\quad(t\ge2),
+ \qquad b_t=\res{x_t}{2}\in\F.
+\end{equation}
+The choice of representatives matters for odd $m$: adding $m$ changes parity.
+All odd-modulus statements here use the least nonnegative representatives in
+\eqref{eq:recurrence}.
+
+The two standard sequential layouts, with $1\le i\le4$ and $1\le j\le5$, are
+\begin{equation}\label{eq:layouts}
+ P^{\rm row}_{ij}=b_{5(i-1)+j},
+ \qquad P^{\rm col}_{ij}=b_{4(j-1)+i}.
+\end{equation}
+Thus the first twenty entries include the two seeds. The associated code is
+\begin{equation}\label{eq:code}
+ C(P)=\{(u,uP):u\in\F^4\},\qquad
+ d(P)=\min_{u\ne0}\bigl(\wt(u)+\wt(uP)\bigr).
+\end{equation}
+The identity block in $G=[I_4\mid P]$ guarantees dimension four regardless of
+the rank of $P$.
+
+The source question does not specify the fill order. Row-major filling
+reproduces its reported experimental totals, whereas column-major filling
+already differs at modulus $11$. We therefore use row-major filling for the
+main odd-modulus experiment and state explicitly when a result covers both
+layouts. Section~\ref{sec:layout} shows why an unrestricted fill convention
+would change the answer.
+
+The main results are algebraic and do not rely on the large computation:
+Theorem~\ref{thm:even} treats every even modulus, and
+Theorem~\ref{thm:odd} gives infinitely many odd examples. The modulus-$17$
+result is instead a complete, independently checkable finite computation.
+
+\section{Exact obstruction for even moduli}
+
+\begin{lemma}\label{lem:period}
+If $m$ is even, the parity sequence satisfies
+\begin{equation}\label{eq:binaryrec}
+ b_{t+1}=b_{t-1}+b_t\quad\text{in }\F,
+ \qquad b_{t+3}=b_t.
+\end{equation}
+It is either identically zero or a cyclic shift of the repeating word $011$.
+\end{lemma}
+
+\begin{proof}
+Reduction modulo two factors through $\mathbb Z/m\mathbb Z$ when $2\mid m$.
+In $\F$, squaring fixes every element and subtraction equals addition, giving
+the first identity. Applying it twice gives $b_{t+2}=b_t+b_{t+1}=b_{t-1}$
+and hence the second identity. The four seed pairs in $\F^2$ give precisely
+the four stated sequences.
+\end{proof}
+
+\begin{theorem}[Sharp even-modulus classification]\label{thm:even}
+For every even $m\ge2$, and for either layout in \eqref{eq:layouts},
+\begin{equation}\label{eq:main}
+ d(P)=
+ \begin{cases}
+  1,& x_1\equiv x_2\equiv0\pmod2,\\
+  2,& \text{otherwise}.
+ \end{cases}
+\end{equation}
+The same conclusion holds if any fixed initial number of terms is discarded
+before the next twenty terms are used.
+\end{theorem}
+
+\begin{proof}
+For seed parity $(0,0)$, Lemma~\ref{lem:period} gives $P=0$, and
+\eqref{eq:code} gives distance one.
+
+For any other parity pair, every five consecutive terms contain a one.
+Consequently every row of $P^{\rm row}$ is nonzero. Its first and fourth
+rows start fifteen positions apart, so period three makes them identical.
+For $P^{\rm col}$, entries in the first and fourth rows differ by three
+sequence positions, so these rows are also identical. Each column-major
+row samples with step four, which is one modulo three; it therefore also
+contains a one.
+
+In either layout, the message $u=(1,0,0,1)$ has $uP=0$ and produces a codeword
+of weight two. On the other hand, a weight-one codeword would require
+$\wt(u)=1$ and $uP=0$ by \eqref{eq:code}. Such a message selects a zero row
+of $P$, which does not exist. Thus the minimum distance is exactly two.
+
+A nonzero state of \eqref{eq:binaryrec} never becomes $(0,0)$, and a shift
+preserves period three. The same argument therefore applies after any fixed
+number of discarded terms.
+\end{proof}
+
+\subsection{Complete even-modulus weight enumerators}
+
+Let $W_P(z)=\sum_{u\in\F^4}z^{\wt(u)+\wt(uP)}$. With the seeds included
+as in \eqref{eq:layouts}, both layouts have the following enumerators:
+\begin{align}
+ W_{00}(z)&=(1+z)^4,\label{eq:w00}\\
+ W_{01}(z)=W_{10}(z)
+ &=1+z^2+2z^3+3z^4+4z^5+3z^6+2z^7,\label{eq:w01}\\
+ W_{11}(z)&=1+z^2+2z^3+2z^4+6z^5+3z^6+z^8.\label{eq:w11}
+\end{align}
+These are finite identities, not extrapolations in $m$. For example, put
+$A=01101$, $B=10110$, and $D=11011=A+B$. The three nonzero row-major
+blocks have row lists $(A,B,D,A)$, $(B,D,A,B)$, and $(D,A,B,D)$.
+Enumerating the sixteen messages gives \eqref{eq:w01}--\eqref{eq:w11}.
+The column-major blocks interchange the middle two rows, which preserves
+the weight enumerator after permuting the corresponding systematic
+coordinates. The full message-weight lists are supplied in
+\texttt{data/even\_cases.json}.
+
+\section{Odd-modulus wraparound and an infinite optimal family}
+
+For any modulus define the integer quotient
+\begin{equation}\label{eq:quotient}
+ q_t=\left\lfloor\frac{x_{t-1}-x_t^2}{m}\right\rfloor,
+ \qquad x_{t-1}-x_t^2=x_{t+1}+m q_t.
+\end{equation}
+Taking this equality modulo two gives the exact identity
+\begin{equation}\label{eq:forcing}
+ b_{t+1}=b_{t-1}+b_t+(m\bmod2)(q_t\bmod2)\quad\text{in }\F.
+\end{equation}
+For even $m$ the last term vanishes. For odd $m$ it can change the parity
+recurrence, so the period-three constraint no longer follows. This is the
+precise wraparound mechanism behind the comment in~\cite{yousif}. It permits
+better codes but does not assert that every odd modulus produces one.
+
+\begin{lemma}[Orbit scaling]\label{lem:lift}
+Let $q\ge2$ and $k\ge1$ be integers with $k\equiv1\pmod q$. If $(y_t)$ is
+the canonical recurrence \eqref{eq:recurrence} modulo $q$, then the recurrence
+modulo $qk$ with seeds $(ky_1,ky_2)$ satisfies $x_t=ky_t$ for every $t$.
+If $k$ is odd, the two full parity sequences are identical.
+\end{lemma}
+
+\begin{proof}
+Suppose $x_{t-1}=ky_{t-1}$ and $x_t=ky_t$. Since $q\mid(k-1)$,
+\[
+ ky_{t-1}-k^2y_t^2
+ \equiv k(y_{t-1}-y_t^2)\equiv ky_{t+1}\pmod{qk}.
+\]
+Also $0\le ky_{t+1}<qk$, so $ky_{t+1}$ is exactly the canonical next
+residue, not just a congruent integer. Induction proves the identity; an odd
+scaling factor preserves parity.
+\end{proof}
+
+\begin{theorem}[Infinitely many odd distance-four codes]\label{thm:odd}
+For every integer $r\ge0$, row-major filling at
+\begin{equation}\label{eq:family}
+ m=242r+11,\qquad (x_1,x_2)=(110r+5,0)
+\end{equation}
+has minimum distance four and weight enumerator $1+9z^4+6z^6$.
+This is the largest possible minimum distance of a binary $[9,4]$ linear code.
+For $r>0$, all these moduli are odd composites.
+\end{theorem}
+
+\begin{proof}
+For $q=11$ and seeds $(5,0)$, the first twenty residues are
+\[
+ 5,0,5,8,7,\quad 3,9,10,8,1,\quad
+ 7,7,2,3,4,\quad 9,0,9,7,4.
+\]
+Their parities give
+\begin{equation}\label{eq:optimalP}
+ P_*=
+ \begin{pmatrix}
+ 1&0&1&0&1\\
+ 1&1&0&0&1\\
+ 1&1&0&1&0\\
+ 1&0&1&1&0
+ \end{pmatrix}.
+\end{equation}
+Each row has weight three and the sum of all four rows is zero. Of the six
+row-pair sums, four have weight two and two have weight four. It follows
+that messages of weight one give four codewords of weight four; messages
+of weight two give four of weight four and two of weight six; messages of
+weight three give four of weight six; and the message of weight four gives
+one of weight four. This proves the stated enumerator and distance.
+
+Take $k=22r+1$ in Lemma~\ref{lem:lift}. It is odd and equals one modulo
+$11$, so it preserves the entire parity sequence and the block $P_*$.
+The resulting modulus and seeds are exactly \eqref{eq:family}.
+
+Finally, the binary Griesmer bound~\cite{griesmer} states
+\[
+ n\ge\sum_{i=0}^{k_0-1}\left\lceil\frac{d}{2^i}\right\rceil
+ \quad\text{for a binary }[n,k_0,d]\text{ linear code}.
+\]
+At $k_0=4$, a distance of at least five would require
+$n\ge5+3+2+1=11$, excluding $n=9$.
+Alternatively, disjoint radius-two Hamming balls around sixteen words would
+occupy $16(1+9+\binom92)=736>2^9$ words if the distance were at least five.
+This gives a self-contained upper bound as well.
+\end{proof}
+
+\begin{remark}
+The phrase ``optimal distance'' refers to fixed length nine and dimension
+four. We do not call these Griesmer codes: the length lower bound at distance
+four is $4+2+1+1=8$, and the length-nine construction does not attain equality
+in that inequality. Nor does \eqref{eq:family} establish infinitely many
+successful prime moduli; its members beyond $11$ are composite.
+\end{remark}
+
+\section{Exact finite results and reproduction}\label{sec:computation}
+
+\subsection{The exceptional modulus 17}
+
+The state map of the recurrence is a permutation:
+\begin{equation}\label{eq:state}
+ T_m(a,b)=(b,\res{a-b^2}{m}),\qquad
+ T_m^{-1}(c,d)=(\res{d+c^2}{m},c).
+\end{equation}
+Thus all states lie on cycles. For $m=17$ the nine cycles in
+Table~\ref{tab:cycles} cover all $17^2=289$ ordered seeds. The table records
+the minimum distance at every starting state, with the two initial residues
+included as in \eqref{eq:layouts}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete cycle census at modulus $17$. The last two columns give
+the counts at distances $(1,2,3)$; every count at distance four is zero.}
+\label{tab:cycles}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Least state & Cycle length & Row-major counts & Column-major counts\\
+\midrule
+$(0,0)$  & 1  & $(1,0,0)$    & $(1,0,0)$\\
+$(0,1)$  & 34 & $(12,20,2)$  & $(14,20,0)$\\
+$(0,2)$  & 42 & $(0,21,21)$  & $(0,39,3)$\\
+$(0,3)$  & 40 & $(0,31,9)$   & $(0,29,11)$\\
+$(0,4)$  & 46 & $(16,12,18)$ & $(16,27,3)$\\
+$(0,5)$  & 86 & $(31,40,15)$ & $(8,54,24)$\\
+$(1,15)$ & 26 & $(0,18,8)$   & $(20,6,0)$\\
+$(2,2)$  & 10 & $(0,10,0)$   & $(0,0,10)$\\
+$(3,5)$  & 4  & $(0,0,4)$    & $(4,0,0)$\\
+\midrule
+Total & 289 & $(60,152,77)$ & $(63,175,51)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The certificate \texttt{certificates/mod17\_cycles.json} lists every state,
+transition, distance, and a minimizing message. The standalone verifier
+\texttt{src/verify\_cycles.py} checks closure, disjointness, exact coverage of
+the state space, all twenty-term windows, and all fifteen nonzero messages
+at each state in both layouts. In particular, it checks $8{,}670$ codeword
+weights. The seed $(0,5)$ has distance three in both layouts. Consequently
+the largest attainable distance at $m=17$ is exactly three, with no reliance
+on random sampling or a search stopping rule.
+
+This certificate establishes a finite fact. It does not supply a universal
+classification of exceptional odd moduli or a closed-form explanation of
+the particular nine cycle lengths.
+
+\subsection{Reproducing the 200-modulus experiment}
+
+We enumerate all ordered seed pairs for the first 100 primes starting at
+$11$ and the first 100 composites starting at $4$, always using row-major
+filling. The exact ranges and results are in Table~\ref{tab:maincensus}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact reproduction of the source experiment. An entry succeeds
+when at least one seed has distance four.}
+\label{tab:maincensus}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Class & Endpoints & Moduli & Successful moduli\\
+\midrule
+First primes $\ge11$ & $11$--$569$ & 100 & 99\\
+First composites $\ge4$ & $4$--$133$ & 100 & 32\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The experiment examines $10{,}271{,}911$ ordered seeds. Each seed is checked
+against all fifteen nonzero messages using exact integer arithmetic. The
+prime exception is $17$. Among the odd composites in this range, the
+exceptions are $9$, $15$, and $25$; every even composite fails as predicted
+by Theorem~\ref{thm:even}. These totals agree with those reported in the
+source question, under our explicitly stated layout.
+
+\subsection{Verification design}
+
+The repository separates the search from its independent checks.
+\texttt{src/scan.cpp} is a C++17 enumerator using packed binary rows.
+\texttt{src/verify.py} uses Python standard-library tuples and explicit
+coordinate sums. The latter checks all $20{,}830$ seed--layout combinations
+for $m=2,\ldots,31$, all $578$ seed certificates for modulus $17$, every
+reported optimal witness in the 200-modulus census, the even-modulus
+enumerators, and the layout counterexample below.
+
+These checks independently certify every one of the 200 reported maxima:
+distance-four witnesses meet the general upper bound; the even-modulus
+values follow from Theorem~\ref{thm:even}; and the remaining odd exceptions
+are covered by the complete small-modulus enumeration. The standard-library
+verifier does not independently recalculate every large odd-modulus
+histogram; those histogram entries originate in the exhaustive C++ run.
+The additional vectorized implementation \texttt{src/audit\_numpy.py}
+recalculates the full census independently, including those histograms;
+the completed audit recalculated all 200 moduli, $10{,}271{,}911$ ordered
+seeds, and $154{,}078{,}665$ nonzero-codeword weights. Every histogram,
+maximum, and recorded first witness matched the C++ census. The report
+\texttt{audit/full\_census\_numpy.json} records the input hash, implementation
+versions, and per-modulus comparisons.
+
+The main reproduction commands, run from the repository root, are
+\begin{verbatim}
+python3 src/verify.py --full
+python3 src/verify_cycles.py
+\end{verbatim}
+The first command builds and executes the C++ scan, compares its output
+with the committed data, and runs the independent checks. The second checks
+the separate cycle certificates. CSV data, explicit witnesses, verification
+reports, and SHA-256 manifests accompany the source. No third-party Python
+package is needed for these two commands. The optional full-census audit
+uses NumPy. None of these scripts is a formal proof-assistant verification;
+the mathematical and computational trust boundaries are stated explicitly.
+
+\section{Why the filling convention is essential}\label{sec:layout}
+
+Period three alone does not forbid a distance-four code if arbitrary
+rearrangement of the twenty bits is allowed. For $m=2$ and seed parity
+$(0,1)$, the first twenty bits contain thirteen ones and seven zeros.
+They can be rearranged to give
+\begin{equation}\label{eq:reordered}
+ \widetilde P=
+ \begin{pmatrix}
+ 1&1&1&0&0\\
+ 1&1&0&1&0\\
+ 1&1&0&0&1\\
+ 0&1&1&1&1
+ \end{pmatrix}.
+\end{equation}
+An explicit one-based input-index order, read row by row, is
+\[
+ (2,3,5,1,4,\;6,8,7,9,10,\;11,12,13,16,14,\;19,15,17,18,20).
+\]
+Every index is used exactly once. Direct evaluation of the sixteen messages
+gives $W_{\widetilde P}(z)=1+6z^4+8z^5+z^8$, so $d(\widetilde P)=4$.
+The permutation, matrix, and weight distribution are recorded in
+\texttt{data/layout\_counterexample.json} and independently verified.
+
+This counterexample does not conflict with Theorem~\ref{thm:even}, whose
+hypotheses fix sequential row-major or column-major filling. It shows that
+the obstruction comes from the interaction of the periodic sequence and
+the layout, and that the missing convention in the public question is
+mathematically consequential.
+
+\section{Scope and further questions}
+
+The note gives an elementary answer to the public structural question
+under conventions consistent with its experimental data. Its precise
+contributions are the sharp even-modulus classification, an explicit
+infinite family of optimal odd examples, a finite certificate for $17$,
+and an explicit demonstration of layout dependence. The basic parity
+homomorphism observation is prior work in the source comment, and the
+coding bounds used here are classical.
+
+We do not prove that every sufficiently large odd modulus succeeds, that a
+density-one set of odd moduli succeeds, or that infinitely many prime
+moduli succeed. The census and the composite progression
+\eqref{eq:family} do not imply any of these statements. A systematic
+classification of odd-modulus obstructions remains a possible direction.
+
+A targeted source search on 30 November 2026 found no earlier complete
+answer specific to this construction beyond the source comment. The
+queries and sources are documented in \texttt{docs/literature-audit.md}.
+This finite search is not a guarantee of priority or exhaustive novelty.
+The repository is a publicly inspectable research note, not a claim of
+journal acceptance or external verification.
+
+\paragraph{Data and code availability.}
+The manuscript source, compiled PDF, exact data, certificates, and
+reproduction instructions are available at \repo. The results in
+Theorems~\ref{thm:even} and~\ref{thm:odd} have proofs in the text and remain
+valid independently of the experimental software.
+
+\paragraph{Acknowledgment and AI assistance.}
+We acknowledge Yousif for posing the question and Janbaz for the prior
+parity-map observation. ChatGPT assisted with source screening, derivation,
+code, computation, and manuscript preparation. Separate implementations
+and mathematical checks were used within that workflow. They are not
+external peer review, and no formal proof-assistant claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{yousif}
+S. Yousif,
+\emph{Minimum distance and Griesmer bound of $[9,4]$ binary linear codes
+from $x_{t+1}\equiv x_{t-1}-x_t^2\pmod m$ for even vs.\ odd moduli $m$},
+MathOverflow question 518117, 23 November 2026.
+Includes S. Janbaz's comment of the same date.
+\url{https://mathoverflow.net/q/518117}.
+Accessed 30 November 2026.
+
+\bibitem{griesmer}
+J. H. Griesmer,
+\emph{A bound for error-correcting codes},
+IBM Journal of Research and Development \textbf{4} (1960), no. 5, 532--542.
+\href{https://doi.org/10.1147/rd.45.0532}{doi:10.1147/rd.45.0532}.
+Original scan: \href{https://bitsavers.trailing-edge.com/pdf/ibm/IBM_Journal_of_Research_and_Development/045/ibmrd0405M.pdf}{Bitsavers archive, IBM Journal, November 1960}.
+\end{thebibliography}
+
+\end{document}

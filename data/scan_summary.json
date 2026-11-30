@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "layout": "row",
+  "seed_inclusion": true,
+  "prime_start": 11,
+  "prime_end": 569,
+  "prime_count": 100,
+  "prime_distance_four": 99,
+  "composite_start": 4,
+  "composite_end": 133,
+  "composite_count": 100,
+  "composite_distance_four": 32,
+  "total_ordered_seeds": 10271911
+}

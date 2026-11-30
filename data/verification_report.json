@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "small_modulus_range": [
+    2,
+    31
+  ],
+  "small_layouts": [
+    "row",
+    "column"
+  ],
+  "small_ordered_seed_layout_cases_independently_checked": 20830,
+  "modulus_17_certificate_rows_independently_checked": 578,
+  "full_census_optimal_witnesses_independently_checked": 200,
+  "all_200_reported_maxima_independently_certified": true,
+  "maximum_certification": "d=4 witness + Griesmer upper bound; exact even-modulus theorem; independent complete enumeration of all remaining odd exceptions",
+  "full_census_histogram_check": "C++ exhaustive enumeration; independent Python enumeration for m=2..31 and exact formula for every even modulus",
+  "large_odd_modulus_histograms_independently_reenumerated_in_python": false,
+  "even_weight_enumerator_cases_checked": 8,
+  "exact_lifting_examples_checked": 14,
+  "arbitrary_permutation_counterexample_checked": true,
+  "prime_failures": [
+    17
+  ],
+  "odd_composite_failures": [
+    9,
+    15,
+    25
+  ],
+  "summary": {
+    "schema_version": 1,
+    "layout": "row",
+    "seed_inclusion": true,
+    "prime_start": 11,
+    "prime_end": 569,
+    "prime_count": 100,
+    "prime_distance_four": 99,
+    "composite_start": 4,
+    "composite_end": 133,
+    "composite_count": 100,
+    "composite_distance_four": 32,
+    "total_ordered_seeds": 10271911
+  }
+}

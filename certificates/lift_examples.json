@@ -1,0 +1,332 @@
+{
+  "schema": "parity-recurrence-lift-examples-v1",
+  "scope": "Finite checks only. The proof for every nonnegative integer r is the scaling identity in the manuscript.",
+  "base_modulus": 11,
+  "base_seed": [
+    5,
+    0
+  ],
+  "base_first_twenty_values": [
+    5,
+    0,
+    5,
+    8,
+    7,
+    3,
+    9,
+    10,
+    8,
+    1,
+    7,
+    7,
+    2,
+    3,
+    4,
+    9,
+    0,
+    9,
+    7,
+    4
+  ],
+  "base_parity_block_row_major": [
+    [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      0
+    ]
+  ],
+  "base_nonzero_message_weights": [
+    4,
+    4,
+    4,
+    4,
+    6,
+    4,
+    6,
+    4,
+    4,
+    6,
+    6,
+    4,
+    6,
+    6,
+    4
+  ],
+  "examples": [
+    {
+      "r": 0,
+      "multiplier": 1,
+      "modulus": 11,
+      "seed": [
+        5,
+        0
+      ],
+      "first_twenty_values": [
+        5,
+        0,
+        5,
+        8,
+        7,
+        3,
+        9,
+        10,
+        8,
+        1,
+        7,
+        7,
+        2,
+        3,
+        4,
+        9,
+        0,
+        9,
+        7,
+        4
+      ],
+      "minimum_distance": 4,
+      "weight_counts": {
+        "4": 9,
+        "6": 6
+      }
+    },
+    {
+      "r": 1,
+      "multiplier": 23,
+      "modulus": 253,
+      "seed": [
+        115,
+        0
+      ],
+      "first_twenty_values": [
+        115,
+        0,
+        115,
+        184,
+        161,
+        69,
+        207,
+        230,
+        184,
+        23,
+        161,
+        161,
+        46,
+        69,
+        92,
+        207,
+        0,
+        207,
+        161,
+        92
+      ],
+      "minimum_distance": 4,
+      "weight_counts": {
+        "4": 9,
+        "6": 6
+      }
+    },
+    {
+      "r": 2,
+      "multiplier": 45,
+      "modulus": 495,
+      "seed": [
+        225,
+        0
+      ],
+      "first_twenty_values": [
+        225,
+        0,
+        225,
+        360,
+        315,
+        135,
+        405,
+        450,
+        360,
+        45,
+        315,
+        315,
+        90,
+        135,
+        180,
+        405,
+        0,
+        405,
+        315,
+        180
+      ],
+      "minimum_distance": 4,
+      "weight_counts": {
+        "4": 9,
+        "6": 6
+      }
+    },
+    {
+      "r": 3,
+      "multiplier": 67,
+      "modulus": 737,
+      "seed": [
+        335,
+        0
+      ],
+      "first_twenty_values": [
+        335,
+        0,
+        335,
+        536,
+        469,
+        201,
+        603,
+        670,
+        536,
+        67,
+        469,
+        469,
+        134,
+        201,
+        268,
+        603,
+        0,
+        603,
+        469,
+        268
+      ],
+      "minimum_distance": 4,
+      "weight_counts": {
+        "4": 9,
+        "6": 6
+      }
+    },
+    {
+      "r": 4,
+      "multiplier": 89,
+      "modulus": 979,
+      "seed": [
+        445,
+        0
+      ],
+      "first_twenty_values": [
+        445,
+        0,
+        445,
+        712,
+        623,
+        267,
+        801,
+        890,
+        712,
+        89,
+        623,
+        623,
+        178,
+        267,
+        356,
+        801,
+        0,
+        801,
+        623,
+        356
+      ],
+      "minimum_distance": 4,
+      "weight_counts": {
+        "4": 9,
+        "6": 6
+      }
+    },
+    {
+      "r": 10,
+      "multiplier": 221,
+      "modulus": 2431,
+      "seed": [
+        1105,
+        0
+      ],
+      "first_twenty_values": [
+        1105,
+        0,
+        1105,
+        1768,
+        1547,
+        663,
+        1989,
+        2210,
+        1768,
+        221,
+        1547,
+        1547,
+        442,
+        663,
+        884,
+        1989,
+        0,
+        1989,
+        1547,
+        884
+      ],
+      "minimum_distance": 4,
+      "weight_counts": {
+        "4": 9,
+        "6": 6
+      }
+    },
+    {
+      "r": 100,
+      "multiplier": 2201,
+      "modulus": 24211,
+      "seed": [
+        11005,
+        0
+      ],
+      "first_twenty_values": [
+        11005,
+        0,
+        11005,
+        17608,
+        15407,
+        6603,
+        19809,
+        22010,
+        17608,
+        2201,
+        15407,
+        15407,
+        4402,
+        6603,
+        8804,
+        19809,
+        0,
+        19809,
+        15407,
+        8804
+      ],
+      "minimum_distance": 4,
+      "weight_counts": {
+        "4": 9,
+        "6": 6
+      }
+    }
+  ]
+}
